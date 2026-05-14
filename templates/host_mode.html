@@ -1,0 +1,327 @@
+{% extends "base.html" %}
+
+{% block title %}房东模式 - 智能定价{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- 页面标题 -->
+    <div class="text-center mb-4 fade-in">
+        <h2 class="fw-bold"><i class="bi bi-calculator me-2" style="color: var(--secondary-color);"></i>智能定价系统</h2>
+        <p class="text-muted">输入您的房源信息，获取基于机器学习的定价建议</p>
+    </div>
+
+    <div class="row g-4">
+        <!-- 左侧输入面板 -->
+        <div class="col-lg-5">
+            <div class="card fade-in">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-pencil-square me-2"></i>房源信息</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('host_predict') }}" id="predictForm">
+                        <!-- 区域选择 -->
+                        <div class="mb-3">
+                            <label class="form-label"><i class="bi bi-geo-alt me-1"></i>所在区域 *</label>
+                            <select class="form-select" name="district" required>
+                                <option value="">请选择区域</option>
+                                {% for d in districts %}
+                                <option value="{{ d }}" {% if form_data and form_data.district == d %}selected{% endif %}>{{ d }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- 房型选择 -->
+                        <div class="mb-3">
+                            <label class="form-label"><i class="bi bi-house-door me-1"></i>房型 *</label>
+                            <select class="form-select" name="room_type" required>
+                                <option value="">请选择房型</option>
+                                {% for rt in room_types %}
+                                <option value="{{ rt }}" {% if form_data and form_data.room_type == rt %}selected{% endif %}>{{ rt }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- 容纳人数 -->
+                        <div class="mb-3">
+                            <label class="form-label"><i class="bi bi-people me-1"></i>容纳人数 *</label>
+                            <select class="form-select" name="accommodates" required>
+                                {% for n in range(1, 17) %}
+                                <option value="{{ n }}" {% if form_data and form_data.accommodates == n %}selected{% endif %}>{{ n }} 人</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- 卧室数 -->
+                        <div class="mb-3">
+                            <label class="form-label"><i class="bi bi-door-open me-1"></i>卧室数 *</label>
+                            <select class="form-select" name="bedrooms" required>
+                                {% for n in range(1, 8) %}
+                                <option value="{{ n }}" {% if form_data and form_data.bedrooms == n %}selected{% endif %}>{{ n }} 间</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- 浴室数 -->
+                        <div class="mb-3">
+                            <label class="form-label"><i class="bi bi-droplet me-1"></i>浴室数 *</label>
+                            <select class="form-select" name="bathrooms" required>
+                                {% for n in [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5] %}
+                                <option value="{{ n }}" {% if form_data and form_data.bathrooms == n %}selected{% endif %}>{{ n }} 间</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- 床位数 -->
+                        <div class="mb-3">
+                            <label class="form-label"><i class="bi bi-bed me-1"></i>床位数</label>
+                            <select class="form-select" name="beds">
+                                {% for n in range(1, 10) %}
+                                <option value="{{ n }}" {% if form_data and form_data.beds == n %}selected{% endif %}>{{ n }} 张</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- 设施选择 -->
+                        <div class="mb-3">
+                            <label class="form-label"><i class="bi bi-stars me-1"></i>设施（可多选）</label>
+                            <div class="border rounded p-3" style="max-height: 200px; overflow-y: auto;">
+                                {% for amenity in common_amenities %}
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="amenities"
+                                           value="{{ amenity }}" id="amenity_{{ loop.index }}"
+                                           {% if form_data and amenity in form_data.selected_amenities %}checked{% endif %}>
+                                    <label class="form-check-label small" for="amenity_{{ loop.index }}">
+                                        {{ amenity }}
+                                    </label>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- 提交按钮 -->
+                        <button type="submit" class="btn btn-secondary w-100 py-2">
+                            <i class="bi bi-lightning-charge me-2"></i>获取定价建议
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧结果区域 -->
+        <div class="col-lg-7">
+            {% if prediction_result %}
+            <div class="fade-in">
+                <!-- 预测价格卡片 -->
+                <div class="card mb-4" style="background: linear-gradient(135deg, #00A699 0%, #008B84 100%); color: white;">
+                    <div class="card-body text-center py-4">
+                        <p class="mb-2 opacity-75"><i class="bi bi-lightning-charge-fill me-1"></i>预测价格</p>
+                        <h1 class="display-4 fw-bold mb-1">${{ prediction_result.predicted_price }}</h1>
+                        <p class="mb-0 opacity-75">每晚</p>
+                    </div>
+                </div>
+
+                <!-- 价格对比 -->
+                <div class="card mb-4">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0 fw-bold"><i class="bi bi-bar-chart me-2"></i>价格对比分析</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded-3">
+                                    <small class="text-muted d-block">您的预测价格</small>
+                                    <strong class="fs-4" style="color: var(--primary-color);">${{ prediction_result.predicted_price }}</strong>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded-3">
+                                    <small class="text-muted d-block">区域均价</small>
+                                    <strong class="fs-4">${{ prediction_result.district_avg }}</strong>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded-3">
+                                    <small class="text-muted d-block">同类均价</small>
+                                    <strong class="fs-4">${{ prediction_result.room_type_avg }}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- 详细对比 -->
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <h6 class="fw-bold"><i class="bi bi-geo-alt me-1"></i>{{ prediction_result.input_features.district }}</h6>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td class="text-muted">同区域房源数</td>
+                                        <td class="text-end fw-bold">{{ prediction_result.comparison.district_count }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted">区域价格范围</td>
+                                        <td class="text-end fw-bold">${{ prediction_result.comparison.district_price_range[0] }} - ${{ prediction_result.comparison.district_price_range[1] }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted">区域中位数</td>
+                                        <td class="text-end fw-bold">${{ prediction_result.comparison.district_median }}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="fw-bold"><i class="bi bi-house-door me-1"></i>{{ prediction_result.input_features.room_type }}</h6>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td class="text-muted">同类房源数</td>
+                                        <td class="text-end fw-bold">{{ prediction_result.comparison.same_type_count }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted">同类平均价</td>
+                                        <td class="text-end fw-bold">${{ prediction_result.comparison.same_type_avg }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted">同类中位数</td>
+                                        <td class="text-end fw-bold">${{ prediction_result.comparison.same_type_median }}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- 价格百分位 -->
+                        <div class="mt-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <small class="text-muted">价格百分位（区域排名）</small>
+                                <small class="fw-bold">前 {{ prediction_result.comparison.price_percentile }}%</small>
+                            </div>
+                            <div class="progress" style="height: 12px; border-radius: 6px;">
+                                <div class="progress-bar" role="progressbar"
+                                     style="width: {{ prediction_result.comparison.price_percentile }}%;
+                                            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));">
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <small class="text-muted">低价</small>
+                                <small class="text-muted">高价</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 定价建议 -->
+                <div class="card mb-4">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0 fw-bold"><i class="bi bi-lightbulb me-2"></i>定价建议</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for msg in prediction_result.pricing_advice.messages %}
+                        <div class="alert {% if prediction_result.pricing_advice.level == 'low' %}alert-warning{% elif prediction_result.pricing_advice.level == 'high' %}alert-info{% else %}alert-success{% endif %} py-2 mb-2">
+                            <i class="bi bi-{% if prediction_result.pricing_advice.level == 'low' %}exclamation-triangle{% elif prediction_result.pricing_advice.level == 'high' %}info-circle{% else %}check-circle{% endif %} me-2"></i>
+                            {{ msg }}
+                        </div>
+                        {% endfor %}
+
+                        {% if prediction_result.pricing_advice.suggested_optimal > 0 %}
+                        <hr>
+                        <h6 class="fw-bold mt-3">建议价格范围</h6>
+                        <div class="row g-3">
+                            <div class="col-4">
+                                <div class="text-center p-2 rounded-3" style="background-color: #E8F5E9;">
+                                    <small class="text-muted d-block">保守定价</small>
+                                    <strong class="text-success">${{ prediction_result.pricing_advice.suggested_min }}</strong>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="text-center p-2 rounded-3" style="background-color: #E3F2FD;">
+                                    <small class="text-muted d-block">建议定价</small>
+                                    <strong style="color: #1976D2;">${{ prediction_result.pricing_advice.suggested_optimal }}</strong>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="text-center p-2 rounded-3" style="background-color: #FFF3E0;">
+                                    <small class="text-muted d-block">积极定价</small>
+                                    <strong style="color: #F57C00;">${{ prediction_result.pricing_advice.suggested_max }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- 输入特征摘要 -->
+                <div class="card">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0 fw-bold"><i class="bi bi-info-circle me-2"></i>输入信息摘要</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-2">
+                            <div class="col-md-4">
+                                <small class="text-muted">区域</small>
+                                <p class="mb-0 fw-bold">{{ prediction_result.input_features.district }}</p>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted">房型</small>
+                                <p class="mb-0 fw-bold">{{ prediction_result.input_features.room_type }}</p>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted">容纳人数</small>
+                                <p class="mb-0 fw-bold">{{ prediction_result.input_features.accommodates }} 人</p>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted">卧室数</small>
+                                <p class="mb-0 fw-bold">{{ prediction_result.input_features.bedrooms }} 间</p>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted">浴室数</small>
+                                <p class="mb-0 fw-bold">{{ prediction_result.input_features.bathrooms }} 间</p>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted">设施数量</small>
+                                <p class="mb-0 fw-bold">{{ prediction_result.input_features.amenities_count }} 项</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <!-- 初始状态 -->
+            <div class="card fade-in">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-calculator" style="font-size: 4rem; color: #ddd;"></i>
+                    <h4 class="mt-3 text-muted">智能定价助手</h4>
+                    <p class="text-muted">在左侧填写您的房源信息，系统将基于机器学习模型为您提供精准的定价建议</p>
+                    <div class="row g-3 mt-3">
+                        <div class="col-md-4">
+                            <div class="p-3 bg-light rounded-3">
+                                <i class="bi bi-1-circle-fill" style="color: var(--secondary-color);"></i>
+                                <p class="mt-2 mb-0 small">填写房源基本信息</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 bg-light rounded-3">
+                                <i class="bi bi-2-circle-fill" style="color: var(--secondary-color);"></i>
+                                <p class="mt-2 mb-0 small">选择设施和房型</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 bg-light rounded-3">
+                                <i class="bi bi-3-circle-fill" style="color: var(--secondary-color);"></i>
+                                <p class="mt-2 mb-0 small">获取AI定价建议</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h5 class="fw-bold mb-3">定价模型说明</h5>
+                    <p class="text-muted small">
+                        本系统基于巴塞罗那 17,653 套Airbnb房源数据，使用区域均价 + 特征加权算法进行价格预测。
+                        模型综合考虑了区域位置、房型、容纳人数、卧室数、浴室数和设施等因素。
+                        最佳机器学习模型（Gradient Boosting）的R2得分达到 0.882。
+                    </p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

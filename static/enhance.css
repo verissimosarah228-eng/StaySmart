@@ -1,0 +1,1914 @@
+/* ============================================================
+   Airbnb 智能推荐与定价系统 - 暗色奢华主题视觉升级
+   enhance.css - 全局样式注入方案
+   ============================================================ */
+
+/* ---------- CSS 自定义属性 ---------- */
+:root {
+    --bg-primary: #0f0f0f;
+    --bg-card: #1a1a1a;
+    --bg-input: #252525;
+    --bg-elevated: #1e1e1e;
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-light: rgba(255, 255, 255, 0.1);
+    --border-medium: rgba(255, 255, 255, 0.15);
+    --accent: #FF385C;
+    --accent-hover: #E31C5F;
+    --accent-glow: rgba(255, 56, 92, 0.3);
+    --text-primary: #e5e5e5;
+    --text-secondary: #a3a3a3;
+    --text-muted: #737373;
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
+    --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ============================================================
+   1. 全局基础样式
+   ============================================================ */
+
+/* 全局字体与背景覆盖 */
+* {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+body {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 标题字体统一为 Outfit */
+h1, h2, h3, h4, h5, h6,
+.text-4xl, .text-5xl, .text-2xl, .text-xl, .text-lg,
+.font-bold, .font-semibold, .font-medium {
+    font-family: 'Outfit', sans-serif !important;
+}
+
+/* 选中文字样式 */
+::selection {
+    background: rgba(255, 56, 92, 0.35);
+    color: #ffffff;
+}
+
+/* 自定义滚动条 - 暗色主题 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333333;
+    border-radius: 4px;
+    border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #444444;
+}
+
+::-webkit-scrollbar-corner {
+    background: var(--bg-primary);
+}
+
+/* ============================================================
+   2. 导航栏升级 - 毛玻璃效果
+   ============================================================ */
+
+nav.fixed {
+    background: rgba(15, 15, 15, 0.8) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border-bottom: 1px solid rgba(255, 56, 92, 0.15) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Logo 文字渐变色 */
+nav.fixed .text-xl {
+    background: linear-gradient(135deg, #FF385C, #FF6B81, #FFB347);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 800 !important;
+}
+
+nav.fixed .text-sm.text-gray-400 {
+    color: var(--text-muted) !important;
+}
+
+/* 导航栏按钮通用样式 */
+nav.fixed button {
+    color: var(--text-secondary) !important;
+    border-radius: 10px !important;
+    transition: var(--transition-base) !important;
+}
+
+nav.fixed button:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: var(--text-primary) !important;
+    transform: scale(1.02);
+}
+
+/* 导航栏特殊按钮颜色 */
+nav.fixed button.text-green-600,
+nav.fixed button[title="成为房东"] {
+    color: #4ade80 !important;
+}
+
+nav.fixed button.text-green-600:hover,
+nav.fixed button[title="成为房东"]:hover {
+    background: rgba(74, 222, 128, 0.1) !important;
+}
+
+nav.fixed button.text-amber-600,
+nav.fixed button[title="VIP会员"] {
+    color: #fbbf24 !important;
+}
+
+nav.fixed button.text-amber-600:hover,
+nav.fixed button[title="VIP会员"]:hover {
+    background: rgba(251, 191, 36, 0.1) !important;
+}
+
+/* 登录按钮 */
+nav.fixed button.bg-\[\#222222\] {
+    background: linear-gradient(135deg, #FF385C, #E31C5F) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 15px rgba(255, 56, 92, 0.3);
+}
+
+nav.fixed button.bg-\[\#222222\]:hover {
+    box-shadow: 0 4px 25px rgba(255, 56, 92, 0.5) !important;
+    transform: scale(1.02);
+}
+
+/* 用户下拉菜单 */
+#userMenu {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-xl) !important;
+}
+
+#userMenu button,
+#userMenu .text-sm {
+    color: var(--text-secondary) !important;
+}
+
+#userMenu button:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: var(--text-primary) !important;
+}
+
+#userMenu .border-gray-100,
+#userMenu hr {
+    border-color: var(--border-subtle) !important;
+}
+
+#userMenu .text-xs.text-gray-400 {
+    color: var(--text-muted) !important;
+}
+
+/* ============================================================
+   3. 模式切换器 - 胶囊形 Toggle
+   ============================================================ */
+
+.mode-toggle {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 30px !important;
+    padding: 4px !important;
+}
+
+.mode-slider {
+    background: linear-gradient(135deg, #FF385C, #E31C5F) !important;
+    border-radius: 26px !important;
+    box-shadow: 0 2px 10px rgba(255, 56, 92, 0.4);
+}
+
+.mode-btn {
+    color: var(--text-muted) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-weight: 500 !important;
+    border-radius: 26px !important;
+    transition: var(--transition-base) !important;
+}
+
+.mode-btn.active {
+    color: #ffffff !important;
+}
+
+/* ============================================================
+   4. Hero 区域
+   ============================================================ */
+
+/* 主标题 */
+h1.text-\[\#222222\],
+h1 {
+    color: var(--text-primary) !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+h1 .text-\[\#FF385C\] {
+    background: linear-gradient(135deg, #FF385C, #FF6B81);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 副标题 */
+.text-lg.text-gray-500,
+.text-gray-500 {
+    color: var(--text-secondary) !important;
+}
+
+/* Hero 按钮 */
+button.bg-white.text-gray-900,
+button[onclick="openAIAssistant()"] {
+    background: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: var(--radius-lg) !important;
+    transition: var(--transition-base) !important;
+}
+
+button.bg-white.text-gray-900:hover,
+button[onclick="openAIAssistant()"]:hover {
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+    box-shadow: 0 0 20px rgba(255, 56, 92, 0.2);
+    transform: scale(1.02);
+}
+
+/* 统计数字卡片 */
+.stat-card,
+.bg-white.rounded-xl.p-6.card-hover {
+    background: rgba(26, 26, 26, 0.6) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-lg) !important;
+}
+
+.stat-number {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 36px !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+}
+
+.stat-label {
+    color: var(--text-muted) !important;
+    font-size: 14px !important;
+}
+
+/* ============================================================
+   5. 房源卡片
+   ============================================================ */
+
+.listing-card {
+    background: var(--bg-card) !important;
+    border-radius: var(--radius-lg) !important;
+    border: 1px solid var(--border-subtle) !important;
+    overflow: hidden !important;
+    transition: var(--transition-base) !important;
+}
+
+.listing-card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 56, 92, 0.1) !important;
+    border-color: var(--border-light) !important;
+}
+
+/* 图片容器 hover 缩放 */
+.listing-card .overflow-hidden,
+.listing-card img {
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+
+.listing-card:hover img {
+    transform: scale(1.05) !important;
+}
+
+/* 价格标签 */
+.listing-card .text-\[\#FF385C\],
+.listing-card .font-bold.text-\[\#FF385C\] {
+    background: linear-gradient(135deg, #FF385C, #E31C5F);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 卡片内文字 */
+.listing-card .text-gray-600,
+.listing-card .text-gray-500 {
+    color: var(--text-secondary) !important;
+}
+
+.listing-card .text-gray-900,
+.listing-card .text-gray-800,
+.listing-card .font-semibold {
+    color: var(--text-primary) !important;
+}
+
+.listing-card .bg-gray-100,
+.listing-card .bg-white\/90 {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: var(--text-primary) !important;
+}
+
+/* ============================================================
+   6. 筛选区域
+   ============================================================ */
+
+/* 筛选面板卡片 */
+.bg-white.rounded-2xl.p-6,
+.bg-white.rounded-2xl.p-8 {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-lg) !important;
+}
+
+/* 筛选面板标题 */
+.bg-white.rounded-2xl h2,
+.bg-white.rounded-2xl h3 {
+    color: var(--text-primary) !important;
+}
+
+/* 标签文字 */
+label.block.text-sm.font-medium.text-gray-700,
+label.block.text-sm.font-medium {
+    color: var(--text-secondary) !important;
+}
+
+/* 输入框样式覆盖 */
+.input-field {
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: 10px !important;
+    color: var(--text-primary) !important;
+    transition: var(--transition-base) !important;
+}
+
+.input-field:focus {
+    outline: none !important;
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(255, 56, 92, 0.15), 0 0 20px rgba(255, 56, 92, 0.1) !important;
+}
+
+.input-field:hover {
+    border-color: var(--border-medium) !important;
+}
+
+/* 下拉框 */
+select.input-field {
+    background: var(--bg-input) !important;
+    color: var(--text-primary) !important;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23a3a3a3' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 12px center !important;
+    padding-right: 36px !important;
+}
+
+select.input-field option {
+    background: var(--bg-input) !important;
+    color: var(--text-primary) !important;
+}
+
+/* 标签按钮 - 推荐方式 */
+.amenity-check {
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: 10px !important;
+    color: var(--text-secondary) !important;
+    transition: var(--transition-base) !important;
+}
+
+.amenity-check:hover {
+    border-color: var(--accent) !important;
+    color: var(--text-primary) !important;
+}
+
+.amenity-check.selected {
+    border-color: var(--accent) !important;
+    background: linear-gradient(135deg, rgba(255, 56, 92, 0.15), rgba(255, 56, 92, 0.05)) !important;
+    color: var(--accent) !important;
+}
+
+.amenity-check span {
+    color: inherit !important;
+}
+
+/* 搜索按钮 */
+.btn-primary {
+    background: linear-gradient(135deg, #FF385C, #E31C5F) !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 600 !important;
+    transition: var(--transition-base) !important;
+    box-shadow: 0 4px 15px rgba(255, 56, 92, 0.3);
+}
+
+.btn-primary:hover {
+    transform: scale(1.02) !important;
+    box-shadow: 0 6px 25px rgba(255, 56, 92, 0.5) !important;
+    background: linear-gradient(135deg, #FF4D6D, #FF385C) !important;
+}
+
+/* 次要按钮 */
+.btn-secondary {
+    background: var(--bg-input) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: 12px !important;
+    transition: var(--transition-base) !important;
+}
+
+.btn-secondary:hover {
+    background: var(--bg-elevated) !important;
+    transform: scale(1.02);
+}
+
+/* ============================================================
+   7. 定价面板
+   ============================================================ */
+
+/* 定价面板卡片 */
+#pricingPanel .bg-white.rounded-2xl,
+#priceResult {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-lg) !important;
+}
+
+/* 价格显示 */
+.price-display {
+    color: var(--text-primary) !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+.price-display span {
+    color: var(--text-muted) !important;
+}
+
+/* 市场对比 */
+.border-b.border-gray-100 {
+    border-color: var(--border-subtle) !important;
+}
+
+.text-2xl.font-bold.text-gray-700 {
+    color: var(--text-primary) !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+.text-xs.text-gray-500 {
+    color: var(--text-muted) !important;
+}
+
+.text-xs.text-gray-400 {
+    color: var(--text-muted) !important;
+}
+
+/* 百分位条 */
+.progress-bar {
+    background: var(--bg-input) !important;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #FF385C, #FC642D) !important;
+}
+
+/* 建议卡片 */
+.bg-green-50 {
+    background: rgba(74, 222, 128, 0.1) !important;
+}
+
+.bg-gray-50 {
+    background: var(--bg-input) !important;
+}
+
+.bg-\[\#FFF5F5\] {
+    background: rgba(255, 56, 92, 0.1) !important;
+    border-color: var(--accent) !important;
+}
+
+/* 设施按钮选中态 */
+.amenity-check:has(input:checked) {
+    border-color: var(--accent) !important;
+    background: linear-gradient(135deg, rgba(255, 56, 92, 0.15), rgba(255, 56, 92, 0.05)) !important;
+}
+
+/* ============================================================
+   8. 模态框
+   ============================================================ */
+
+/* 模态框遮罩层 */
+.fixed.inset-0 .bg-black\/50 {
+    background: rgba(0, 0, 0, 0.7) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* 模态框主体 */
+.fixed.inset-0 .relative.bg-white,
+.fixed.inset-0 .relative.bg-white.rounded-2xl,
+.fixed.inset-0 .bg-white.rounded-2xl {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: var(--radius-xl) !important;
+    box-shadow: var(--shadow-xl) !important;
+}
+
+/* 模态框标题 */
+.fixed.inset-0 h2,
+.fixed.inset-0 h3,
+.fixed.inset-0 .text-2xl.font-bold,
+.fixed.inset-0 .text-xl.font-bold {
+    color: var(--text-primary) !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+/* 模态框描述文字 */
+.fixed.inset-0 .text-gray-500,
+.fixed.inset-0 p.text-gray-500 {
+    color: var(--text-secondary) !important;
+}
+
+/* 模态框关闭按钮 */
+.fixed.inset-0 button[class*="rounded-full"][class*="hover:bg-gray"] {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: var(--text-muted) !important;
+    transition: var(--transition-base) !important;
+}
+
+.fixed.inset-0 button[class*="rounded-full"][class*="hover:bg-gray"]:hover {
+    background: rgba(255, 56, 92, 0.15) !important;
+    color: var(--accent) !important;
+    transform: rotate(90deg);
+}
+
+/* 模态框内边框 */
+.fixed.inset-0 .border-gray-100 {
+    border-color: var(--border-subtle) !important;
+}
+
+/* 模态框内输入框 */
+.fixed.inset-0 .input-field,
+.fixed.inset-0 input[type="text"],
+.fixed.inset-0 input[type="email"],
+.fixed.inset-0 input[type="password"],
+.fixed.inset-0 input[type="number"],
+.fixed.inset-0 textarea,
+.fixed.inset-0 select {
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border-light) !important;
+    color: var(--text-primary) !important;
+    border-radius: 10px !important;
+    transition: var(--transition-base) !important;
+}
+
+.fixed.inset-0 .input-field:focus,
+.fixed.inset-0 input:focus,
+.fixed.inset-0 textarea:focus,
+.fixed.inset-0 select:focus {
+    outline: none !important;
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(255, 56, 92, 0.15) !important;
+}
+
+/* 模态框内标签 */
+.fixed.inset-0 label.text-sm.font-medium.text-gray-700,
+.fixed.inset-0 label.block.text-sm.font-medium {
+    color: var(--text-secondary) !important;
+}
+
+/* 模态框内按钮 */
+.fixed.inset-0 .bg-gray-900 {
+    background: linear-gradient(135deg, #FF385C, #E31C5F) !important;
+    border-radius: 12px !important;
+}
+
+.fixed.inset-0 .bg-gray-900:hover {
+    box-shadow: 0 4px 20px rgba(255, 56, 92, 0.4) !important;
+}
+
+/* 模态框内灰色提示区 */
+.fixed.inset-0 .bg-gray-50 {
+    background: var(--bg-input) !important;
+    border-radius: 10px !important;
+}
+
+.fixed.inset-0 .text-xs.text-gray-400 {
+    color: var(--text-muted) !important;
+}
+
+/* ============================================================
+   9. Toast 通知
+   ============================================================ */
+
+.toast-notification {
+    border-radius: 14px !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    padding: 14px 20px !important;
+}
+
+.toast-notification.bg-green-500 {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.9), rgba(22, 163, 74, 0.9)) !important;
+}
+
+.toast-notification.bg-red-500 {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.9), rgba(220, 38, 38, 0.9)) !important;
+}
+
+.toast-notification.bg-gray-800 {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(37, 99, 235, 0.9)) !important;
+}
+
+/* ============================================================
+   10. AI 助手面板
+   ============================================================ */
+
+/* AI 浮动按钮 */
+#aiFab {
+    background: linear-gradient(135deg, #FF385C, #E31C5F) !important;
+    box-shadow: 0 8px 32px rgba(255, 56, 92, 0.4), 0 0 60px rgba(255, 56, 92, 0.15) !important;
+    transition: var(--transition-base) !important;
+}
+
+#aiFab:hover {
+    transform: scale(1.1) !important;
+    box-shadow: 0 8px 40px rgba(255, 56, 92, 0.6), 0 0 80px rgba(255, 56, 92, 0.25) !important;
+}
+
+/* AI 面板 */
+#aiPanel {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: var(--radius-xl) !important;
+    box-shadow: var(--shadow-xl), 0 0 60px rgba(255, 56, 92, 0.1) !important;
+}
+
+/* AI 面板头部 */
+#aiPanel .bg-gradient-to-r {
+    background: linear-gradient(135deg, #FF385C, #E31C5F, #D63384) !important;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0 !important;
+}
+
+/* AI 消息区域 */
+#aiMessages {
+    background: var(--bg-primary) !important;
+}
+
+#aiMessages .bg-gray-100,
+#aiMessages .bg-white {
+    background: var(--bg-elevated) !important;
+    border-radius: 16px 16px 16px 4px !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle) !important;
+}
+
+/* 用户消息气泡 */
+#aiMessages .bg-\[\#FF385C\],
+#aiMessages div[style*="background:#FF385C"],
+#aiMessages div[style*="background-color:#FF385C"],
+#aiMessages div[style*="background-color: rgb(255"] {
+    background: linear-gradient(135deg, #FF385C, #E31C5F) !important;
+    border-radius: 16px 16px 4px 16px !important;
+    color: #ffffff !important;
+}
+
+/* AI 快捷按钮 */
+#aiPanel .bg-white.border.border-gray-200 {
+    background: var(--bg-input) !important;
+    border-color: var(--border-light) !important;
+    color: var(--text-secondary) !important;
+    transition: var(--transition-base) !important;
+}
+
+#aiPanel .bg-white.border.border-gray-200:hover {
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+    background: rgba(255, 56, 92, 0.08) !important;
+}
+
+/* AI 输入区域 */
+#aiPanel .bg-white.rounded-b-2xl {
+    background: var(--bg-card) !important;
+    border-top: 1px solid var(--border-subtle) !important;
+}
+
+#aiPanel .bg-gray-50 {
+    background: var(--bg-primary) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+#aiInput {
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border-light) !important;
+    color: var(--text-primary) !important;
+    border-radius: 12px !important;
+    transition: var(--transition-base) !important;
+}
+
+#aiInput:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(255, 56, 92, 0.15), 0 0 20px rgba(255, 56, 92, 0.1) !important;
+}
+
+#aiInput::placeholder {
+    color: var(--text-muted) !important;
+}
+
+#aiSendBtn {
+    background: linear-gradient(135deg, #FF385C, #E31C5F) !important;
+    border-radius: 12px !important;
+    transition: var(--transition-base) !important;
+}
+
+#aiSendBtn:hover {
+    box-shadow: 0 4px 15px rgba(255, 56, 92, 0.4) !important;
+    transform: scale(1.05);
+}
+
+/* ============================================================
+   11. 工作台面板 (Staff Panel)
+   ============================================================ */
+
+#staffPanel {
+    background: var(--bg-primary) !important;
+}
+
+/* 工作台顶部栏 */
+#staffPanel .h-16.bg-white {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(79, 70, 229, 0.1)) !important;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.2) !important;
+    backdrop-filter: blur(12px) !important;
+}
+
+#staffPanel .h-16.bg-white .font-bold {
+    color: var(--text-primary) !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+#staffPanel .h-16.bg-white .text-gray-400,
+#staffPanel .h-16.bg-white .text-sm {
+    color: var(--text-muted) !important;
+}
+
+#staffPanel .h-16.bg-white button {
+    color: var(--text-secondary) !important;
+    border-radius: 10px !important;
+    transition: var(--transition-base) !important;
+}
+
+#staffPanel .h-16.bg-white button:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* 工作台 Tab 栏 */
+#staffPanel .bg-white.border-b {
+    background: var(--bg-card) !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+/* 工作台 Tab 按钮 */
+.staff-tab {
+    color: var(--text-muted) !important;
+    border-bottom-color: transparent !important;
+    transition: var(--transition-base) !important;
+    font-family: 'DM Sans', sans-serif !important;
+}
+
+.staff-tab:hover {
+    color: var(--text-primary) !important;
+}
+
+.staff-tab.border-purple-500,
+.staff-tab[style*="border-color"] {
+    border-bottom-color: var(--accent) !important;
+    color: var(--accent) !important;
+}
+
+/* 工作台内容区 */
+#staffPanel .p-6 {
+    background: var(--bg-primary) !important;
+}
+
+#staffPanel .bg-white {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-lg) !important;
+}
+
+#staffPanel .bg-gray-50 {
+    background: var(--bg-input) !important;
+}
+
+#staffPanel table {
+    color: var(--text-primary) !important;
+}
+
+#staffPanel thead {
+    background: var(--bg-input) !important;
+}
+
+#staffPanel thead th {
+    color: var(--text-muted) !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+#staffPanel tbody tr {
+    border-bottom: 1px solid var(--border-subtle) !important;
+    transition: var(--transition-base) !important;
+}
+
+#staffPanel tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03) !important;
+}
+
+#staffPanel tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* ============================================================
+   12. 管理面板 (Admin Panel)
+   ============================================================ */
+
+#adminPanel {
+    background: var(--bg-primary) !important;
+}
+
+/* 管理面板导航 */
+#adminPanel .bg-white.border-b {
+    background: rgba(26, 26, 26, 0.9) !important;
+    backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+#adminPanel .bg-white.border-b .font-bold {
+    color: var(--text-primary) !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+#adminPanel .bg-gray-100 {
+    background: var(--bg-input) !important;
+    color: var(--text-muted) !important;
+}
+
+/* 管理面板 Tab */
+#adminPanel .bg-white.rounded-xl {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+}
+
+.admin-tab {
+    color: var(--text-muted) !important;
+    border-radius: 10px !important;
+    transition: var(--transition-base) !important;
+}
+
+.admin-tab:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: var(--text-primary) !important;
+}
+
+.admin-tab.active {
+    background: linear-gradient(135deg, #FF385C, #E31C5F) !important;
+    color: #ffffff !important;
+}
+
+/* 管理面板统计卡片 */
+#adminStatsCards .bg-white.rounded-xl {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-lg) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 渐变边框效果 */
+#adminStatsCards .bg-white.rounded-xl::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #FF385C, #FF6B81, #FFB347);
+    border-radius: 2px 2px 0 0;
+}
+
+#adminStatsCards .text-2xl.font-bold {
+    color: var(--text-primary) !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+#adminStatsCards .text-sm.text-gray-500 {
+    color: var(--text-muted) !important;
+}
+
+/* 管理面板内容卡片 */
+#adminPanel .bg-white.rounded-xl.shadow-sm {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-lg) !important;
+}
+
+#adminPanel .bg-white.rounded-xl.shadow-sm .font-semibold {
+    color: var(--text-primary) !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+#adminPanel .text-gray-500 {
+    color: var(--text-muted) !important;
+}
+
+#adminPanel .font-medium {
+    color: var(--text-primary) !important;
+}
+
+/* 管理面板表格 */
+#adminPanel .bg-gray-50 {
+    background: var(--bg-input) !important;
+}
+
+#adminPanel table {
+    color: var(--text-primary) !important;
+}
+
+#adminPanel thead th {
+    color: var(--text-muted) !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+.admin-row:hover {
+    background: rgba(255, 255, 255, 0.03) !important;
+}
+
+#adminPanel tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* 管理面板筛选按钮 */
+#adminPanel .bg-gray-900.text-white {
+    background: linear-gradient(135deg, #FF385C, #E31C5F) !important;
+    border-radius: 10px !important;
+}
+
+#adminPanel .bg-gray-100.text-gray-600 {
+    background: var(--bg-input) !important;
+    color: var(--text-secondary) !important;
+    border-radius: 10px !important;
+}
+
+#adminPanel .bg-gray-100.text-gray-600:hover {
+    background: var(--bg-elevated) !important;
+    color: var(--text-primary) !important;
+}
+
+/* ============================================================
+   13. 房东模式 - Host Section
+   ============================================================ */
+
+/* Host Tab */
+.host-tab {
+    color: var(--text-muted) !important;
+    border-bottom-color: transparent !important;
+    transition: var(--transition-base) !important;
+}
+
+.host-tab:hover {
+    color: var(--text-primary) !important;
+}
+
+.host-tab.active {
+    color: var(--accent) !important;
+    border-bottom-color: var(--accent) !important;
+}
+
+/* Host Tab 容器 */
+.flex.border-b.border-gray-200 {
+    border-color: var(--border-subtle) !important;
+}
+
+/* ============================================================
+   14. 聊天模态框
+   ============================================================ */
+
+#chatModal .bg-white.rounded-2xl {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: var(--radius-xl) !important;
+    box-shadow: var(--shadow-xl) !important;
+}
+
+#chatModal .border-gray-100 {
+    border-color: var(--border-subtle) !important;
+}
+
+#chatModal .font-semibold {
+    color: var(--text-primary) !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+#chatModal .text-gray-900 {
+    color: var(--text-primary) !important;
+}
+
+#chatModal .text-gray-400,
+#chatModal .text-xs.text-gray-400 {
+    color: var(--text-muted) !important;
+}
+
+#chatModal .bg-gray-50\/50,
+#chatModal .bg-gray-50 {
+    background: var(--bg-primary) !important;
+}
+
+#chatModal .text-gray-400 {
+    color: var(--text-muted) !important;
+}
+
+#chatModal input[type="text"] {
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border-light) !important;
+    color: var(--text-primary) !important;
+    border-radius: 12px !important;
+    transition: var(--transition-base) !important;
+}
+
+#chatModal input[type="text"]:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(255, 56, 92, 0.15) !important;
+}
+
+#chatModal input[type="text"]::placeholder {
+    color: var(--text-muted) !important;
+}
+
+/* 聊天消息气泡 */
+#chatMessages .bg-\[\#FF385C\] {
+    background: linear-gradient(135deg, #FF385C, #E31C5F) !important;
+    color: #ffffff !important;
+    border-radius: 16px 16px 4px 16px !important;
+}
+
+#chatMessages .bg-white {
+    background: var(--bg-elevated) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 16px 16px 16px 4px !important;
+}
+
+/* 会话面板 */
+#conversationsPanel {
+    background: var(--bg-card) !important;
+    border-left: 1px solid var(--border-light) !important;
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+#conversationsPanel .border-gray-100 {
+    border-color: var(--border-subtle) !important;
+}
+
+#conversationsPanel .font-semibold {
+    color: var(--text-primary) !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+#conversationsPanel .text-gray-400 {
+    color: var(--text-muted) !important;
+}
+
+/* ============================================================
+   15. 支付模态框
+   ============================================================ */
+
+#paymentModal .bg-white {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-light) !important;
+}
+
+#paymentModal .border-gray-100,
+#paymentModal .border-gray-200 {
+    border-color: var(--border-subtle) !important;
+}
+
+#paymentModal .text-gray-900,
+#paymentModal .font-semibold {
+    color: var(--text-primary) !important;
+}
+
+#paymentModal .text-gray-500,
+#paymentModal .text-gray-600,
+#paymentModal .text-gray-400 {
+    color: var(--text-secondary) !important;
+}
+
+#paymentModal .bg-gray-50 {
+    background: var(--bg-input) !important;
+}
+
+#paymentModal .bg-\[\#FF385C\] {
+    background: linear-gradient(135deg, #FF385C, #E31C5F) !important;
+    border-radius: 12px !important;
+}
+
+#paymentModal input,
+#paymentModal select {
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border-light) !important;
+    color: var(--text-primary) !important;
+    border-radius: 10px !important;
+}
+
+#paymentModal input:focus,
+#paymentModal select:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(255, 56, 92, 0.15) !important;
+}
+
+/* ============================================================
+   16. 投诉模态框
+   ============================================================ */
+
+#complaintModal .bg-white {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-light) !important;
+}
+
+#complaintModal .bg-orange-100 {
+    background: rgba(251, 146, 60, 0.15) !important;
+}
+
+#complaintModal .text-orange-500 {
+    color: #fb923c !important;
+}
+
+#complaintModal .text-2xl.font-bold {
+    color: var(--text-primary) !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+#complaintModal .text-gray-500 {
+    color: var(--text-secondary) !important;
+}
+
+/* ============================================================
+   17. 上传区域
+   ============================================================ */
+
+.upload-zone {
+    background: var(--bg-input) !important;
+    border: 2px dashed var(--border-medium) !important;
+    border-radius: var(--radius-lg) !important;
+    color: var(--text-muted) !important;
+    transition: var(--transition-base) !important;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-over {
+    border-color: var(--accent) !important;
+    background: rgba(255, 56, 92, 0.05) !important;
+}
+
+/* ============================================================
+   18. 步骤指示器
+   ============================================================ */
+
+.step-dot {
+    background: var(--bg-input) !important;
+    border-color: var(--border-medium) !important;
+    color: var(--text-muted) !important;
+}
+
+.step-dot.active {
+    border-color: var(--accent) !important;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #FF385C, #E31C5F) !important;
+    box-shadow: 0 0 15px rgba(255, 56, 92, 0.3);
+}
+
+.step-dot.completed {
+    border-color: #4ade80 !important;
+    background: #4ade80 !important;
+    color: #ffffff !important;
+}
+
+.step-line {
+    background: var(--border-light) !important;
+}
+
+.step-line.active {
+    background: var(--accent) !important;
+}
+
+/* ============================================================
+   19. Textarea
+   ============================================================ */
+
+.textarea-field {
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border-light) !important;
+    color: var(--text-primary) !important;
+    border-radius: 10px !important;
+    transition: var(--transition-base) !important;
+}
+
+.textarea-field:focus {
+    outline: none !important;
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(255, 56, 92, 0.15), 0 0 20px rgba(255, 56, 92, 0.1) !important;
+}
+
+.textarea-field::placeholder {
+    color: var(--text-muted) !important;
+}
+
+/* ============================================================
+   20. 标签样式
+   ============================================================ */
+
+.tag-red {
+    background: rgba(255, 56, 92, 0.15) !important;
+    color: #FF6B81 !important;
+}
+
+.tag-green {
+    background: rgba(74, 222, 128, 0.15) !important;
+    color: #4ade80 !important;
+}
+
+.tag-blue {
+    background: rgba(96, 165, 250, 0.15) !important;
+    color: #60a5fa !important;
+}
+
+/* ============================================================
+   21. Range Slider
+   ============================================================ */
+
+input[type="range"] {
+    background: var(--bg-input) !important;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    background: linear-gradient(135deg, #FF385C, #E31C5F) !important;
+    box-shadow: 0 2px 10px rgba(255, 56, 92, 0.5) !important;
+}
+
+/* ============================================================
+   22. 通用组件增强
+   ============================================================ */
+
+/* 所有按钮 hover 微放大 */
+button {
+    transition: var(--transition-base) !important;
+}
+
+button:hover {
+    transform: scale(1.02);
+}
+
+/* 所有输入框 focus 发光 */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none !important;
+}
+
+/* 通用白色卡片覆盖 */
+.bg-white {
+    background: var(--bg-card) !important;
+}
+
+/* 通用灰色背景 */
+.bg-gray-50 {
+    background: var(--bg-input) !important;
+}
+
+.bg-\[\#FAFAFA\] {
+    background: var(--bg-primary) !important;
+}
+
+/* 通用边框 */
+.border-gray-100 {
+    border-color: var(--border-subtle) !important;
+}
+
+.border-gray-200 {
+    border-color: var(--border-light) !important;
+}
+
+/* 通用文字颜色 */
+.text-gray-900,
+.text-gray-800,
+.text-gray-700 {
+    color: var(--text-primary) !important;
+}
+
+.text-gray-600 {
+    color: var(--text-secondary) !important;
+}
+
+.text-gray-500 {
+    color: var(--text-muted) !important;
+}
+
+.text-gray-400 {
+    color: var(--text-muted) !important;
+}
+
+.text-gray-300 {
+    color: var(--text-muted) !important;
+}
+
+/* 通用 hover 背景 */
+.hover\:bg-gray-100:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.hover\:bg-gray-50:hover {
+    background: rgba(255, 255, 255, 0.04) !important;
+}
+
+.hover\:bg-green-50:hover {
+    background: rgba(74, 222, 128, 0.1) !important;
+}
+
+.hover\:bg-amber-50:hover {
+    background: rgba(251, 191, 36, 0.1) !important;
+}
+
+.hover\:bg-red-50:hover {
+    background: rgba(239, 68, 68, 0.1) !important;
+}
+
+/* 通用 hover 边框 */
+.hover\:border-\[\#222222\]:hover {
+    border-color: var(--accent) !important;
+}
+
+/* 通用 hover 阴影 */
+.hover\:shadow-md:hover {
+    box-shadow: var(--shadow-md) !important;
+}
+
+/* 通用红色文字 */
+.text-\[\#FF385C\] {
+    color: var(--accent) !important;
+}
+
+.text-red-500 {
+    color: #ef4444 !important;
+}
+
+.text-red-700 {
+    color: #f87171 !important;
+}
+
+/* ============================================================
+   23. 安全/保障区域
+   ============================================================ */
+
+.p-4.bg-white.rounded-xl.border {
+    background: var(--bg-card) !important;
+    border-color: var(--border-subtle) !important;
+    border-radius: var(--radius-lg) !important;
+    transition: var(--transition-base) !important;
+}
+
+.p-4.bg-white.rounded-xl.border:hover {
+    border-color: var(--border-light) !important;
+    box-shadow: var(--shadow-md) !important;
+    transform: translateY(-2px);
+}
+
+/* ============================================================
+   24. VIP 模态框
+   ============================================================ */
+
+#vipModal .bg-white {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-light) !important;
+}
+
+#vipModal .bg-amber-100,
+#vipModal .bg-amber-50 {
+    background: rgba(251, 191, 36, 0.1) !important;
+}
+
+#vipModal .text-amber-600,
+#vipModal .text-amber-700 {
+    color: #fbbf24 !important;
+}
+
+#vipModal .text-amber-500 {
+    color: #f59e0b !important;
+}
+
+/* ============================================================
+   25. 加入我们 / 加盟模态框
+   ============================================================ */
+
+#joinUsModal .bg-white {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-light) !important;
+}
+
+#joinUsModal .bg-blue-50 {
+    background: rgba(96, 165, 250, 0.1) !important;
+}
+
+#joinUsModal .text-blue-600,
+#joinUsModal .text-blue-700 {
+    color: #60a5fa !important;
+}
+
+/* ============================================================
+   26. 房东申请模态框
+   ============================================================ */
+
+#hostApplyModal .bg-white {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-light) !important;
+}
+
+#hostApplyModal .bg-green-50 {
+    background: rgba(74, 222, 128, 0.1) !important;
+}
+
+#hostApplyModal .text-green-600,
+#hostApplyModal .text-green-700 {
+    color: #4ade80 !important;
+}
+
+/* ============================================================
+   27. 客服聊天模态框
+   ============================================================ */
+
+#supportChatModal .bg-white {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-light) !important;
+}
+
+/* ============================================================
+   28. 应急模态框
+   ============================================================ */
+
+#emergencyModal .bg-white {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-light) !important;
+}
+
+#emergencyModal .bg-red-50 {
+    background: rgba(239, 68, 68, 0.1) !important;
+}
+
+#emergencyModal .bg-green-50 {
+    background: rgba(74, 222, 128, 0.1) !important;
+}
+
+#emergencyModal .bg-blue-50 {
+    background: rgba(96, 165, 250, 0.1) !important;
+}
+
+#emergencyModal .bg-red-100 {
+    background: rgba(239, 68, 68, 0.15) !important;
+}
+
+#emergencyModal .text-red-700 {
+    color: #f87171 !important;
+}
+
+#emergencyModal .text-red-400 {
+    color: #fca5a5 !important;
+}
+
+#emergencyModal .text-green-700 {
+    color: #4ade80 !important;
+}
+
+#emergencyModal .text-green-400 {
+    color: #86efac !important;
+}
+
+#emergencyModal .text-blue-700 {
+    color: #60a5fa !important;
+}
+
+#emergencyModal .text-blue-400 {
+    color: #93c5fd !important;
+}
+
+#emergencyModal .text-gray-900 {
+    color: var(--text-primary) !important;
+}
+
+#emergencyModal .text-gray-500 {
+    color: var(--text-secondary) !important;
+}
+
+#emergencyModal .text-gray-400 {
+    color: var(--text-muted) !important;
+}
+
+#emergencyModal .hover\:bg-red-100:hover {
+    background: rgba(239, 68, 68, 0.2) !important;
+}
+
+#emergencyModal .hover\:bg-green-100:hover {
+    background: rgba(74, 222, 128, 0.2) !important;
+}
+
+#emergencyModal .hover\:bg-blue-100:hover {
+    background: rgba(96, 165, 250, 0.2) !important;
+}
+
+/* ============================================================
+   29. 验证码模态框
+   ============================================================ */
+
+#captchaModal .bg-white {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-light) !important;
+}
+
+/* ============================================================
+   30. 登录/注册模态框
+   ============================================================ */
+
+#authModal .bg-white {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-light) !important;
+}
+
+#authModal .bg-white\/90 {
+    background: rgba(26, 26, 26, 0.9) !important;
+}
+
+/* ============================================================
+   31. 动画关键帧
+   ============================================================ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(255, 56, 92, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(255, 56, 92, 0.6);
+    }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* ============================================================
+   32. 卡片悬浮效果增强
+   ============================================================ */
+
+.card-hover {
+    transition: var(--transition-base) !important;
+}
+
+.card-hover:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 56, 92, 0.08) !important;
+}
+
+/* ============================================================
+   33. 关怀模式兼容
+   ============================================================ */
+
+body.care-mode {
+    filter: contrast(1.2) !important;
+}
+
+body.care-mode * {
+    border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+body.care-mode button,
+body.care-mode a {
+    font-weight: 600 !important;
+}
+
+body.care-mode input,
+body.care-mode select {
+    font-size: 16px !important;
+    padding: 12px !important;
+}
+
+body.care-mode .text-xs {
+    font-size: 14px !important;
+}
+
+body.care-mode .text-sm {
+    font-size: 16px !important;
+}
+
+/* ============================================================
+   34. 特殊元素微调
+   ============================================================ */
+
+/* 链接颜色 */
+a {
+    color: var(--accent) !important;
+    transition: var(--transition-base) !important;
+}
+
+a:hover {
+    color: #FF6B81 !important;
+}
+
+/* 分割线 */
+hr {
+    border-color: var(--border-subtle) !important;
+}
+
+/* 徽章 */
+.w-5.h-5.bg-\[\#FF385C\] {
+    background: linear-gradient(135deg, #FF385C, #E31C5F) !important;
+    box-shadow: 0 0 10px rgba(255, 56, 92, 0.4);
+}
+
+.w-5.h-5.bg-purple-500 {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9) !important;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.4);
+}
+
+/* 用户头像 */
+.w-8.h-8.bg-\[\#FF385C\] {
+    background: linear-gradient(135deg, #FF385C, #E31C5F) !important;
+    box-shadow: 0 2px 8px rgba(255, 56, 92, 0.3);
+}
+
+/* 渐变背景元素 */
+.bg-gradient-to-br.from-\[\#FF385C\].to-\[\#E61E4D\] {
+    background: linear-gradient(135deg, #FF385C, #E31C5F) !important;
+}
+
+/* 脉冲动画圆点 */
+.animate-pulse {
+    animation: pulse 2s ease-in-out infinite !important;
+}
+
+/* 成功动画 */
+.success-check {
+    animation: checkmark 0.5s ease-out forwards !important;
+}
+
+@keyframes checkmark {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* ============================================================
+   35. 响应式微调
+   ============================================================ */
+
+@media (max-width: 768px) {
+    .listing-card {
+        border-radius: 12px !important;
+    }
+
+    .bg-white.rounded-2xl {
+        border-radius: 14px !important;
+    }
+
+    #aiPanel {
+        border-radius: 16px !important;
+        height: 480px !important;
+    }
+}
+
+/* ============================================================
+   36. 页面加载过渡
+   ============================================================ */
+
+body {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.section-visible {
+    animation: fadeInUp 0.5s ease-out !important;
+}
+
+/* ============================================================
+   37. 表单内 placeholder 样式
+   ============================================================ */
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted) !important;
+}
+
+/* ============================================================
+   38. 管理面板 - 投诉列表
+   ============================================================ */
+
+#adminComplaintsList .bg-white {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-lg) !important;
+}
+
+#adminComplaintsList .bg-gray-50 {
+    background: var(--bg-input) !important;
+}
+
+#adminComplaintsList .border-gray-100 {
+    border-color: var(--border-subtle) !important;
+}
+
+/* ============================================================
+   39. 管理面板 - 用户表格
+   ============================================================ */
+
+#adminTabUsers .bg-white {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-lg) !important;
+}
+
+/* ============================================================
+   40. 管理面板 - 评论统计
+   ============================================================ */
+
+#adminTabReviews .bg-white {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-lg) !important;
+}
+
+/* ============================================================
+   41. 工作台 - 内部动态生成内容
+   ============================================================ */
+
+#staffContent .bg-white {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-lg) !important;
+}
+
+#staffContent .bg-gray-50 {
+    background: var(--bg-input) !important;
+}
+
+#staffContent .text-gray-900,
+#staffContent .text-gray-800,
+#staffContent .text-gray-700 {
+    color: var(--text-primary) !important;
+}
+
+#staffContent .text-gray-600,
+#staffContent .text-gray-500 {
+    color: var(--text-secondary) !important;
+}
+
+#staffContent .text-gray-400 {
+    color: var(--text-muted) !important;
+}
+
+#staffContent .border-gray-200,
+#staffContent .border-gray-100 {
+    border-color: var(--border-subtle) !important;
+}
+
+#staffContent table {
+    color: var(--text-primary) !important;
+}
+
+#staffContent thead {
+    background: var(--bg-input) !important;
+}
+
+#staffContent thead th {
+    color: var(--text-muted) !important;
+}
+
+#staffContent tbody tr {
+    border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+#staffContent tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02) !important;
+}
+
+#staffContent button {
+    border-radius: 8px !important;
+    transition: var(--transition-base) !important;
+}
+
+#staffContent input,
+#staffContent select,
+#staffContent textarea {
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border-light) !important;
+    color: var(--text-primary) !important;
+    border-radius: 10px !important;
+}
+
+#staffContent input:focus,
+#staffContent select:focus,
+#staffContent textarea:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(255, 56, 92, 0.15) !important;
+}
+
+/* ============================================================
+   42. 最终全局微调 - 确保无遗漏
+   ============================================================ */
+
+/* 确保所有 section 的文字颜色正确 */
+section {
+    color: var(--text-primary);
+}
+
+/* 确保所有 flex 容器内的文字颜色正确 */
+.flex {
+    color: inherit;
+}
+
+/* 确保所有 grid 容器内的文字颜色正确 */
+.grid {
+    color: inherit;
+}
+
+/* 确保所有 space-y 容器内的文字颜色正确 */
+.space-y-2,
+.space-y-3,
+.space-y-4 {
+    color: inherit;
+}
+
+/* 结果计数文字 */
+#resultCount {
+    color: var(--text-muted) !important;
+}
+
+/* 确保推荐房源标题颜色 */
+.text-xl.font-semibold {
+    color: var(--text-primary) !important;
+    font-family: 'Outfit', sans-serif !important;
+}

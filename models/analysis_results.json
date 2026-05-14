@@ -1,0 +1,685 @@
+{
+  "district_stats": {
+    "Baró de Viver": {
+      "count": 4,
+      "avg_price": 94.75,
+      "median_price": 57.5,
+      "min_price": 14.0,
+      "max_price": 250.0
+    },
+    "Can Baró": {
+      "count": 53,
+      "avg_price": 62.42,
+      "median_price": 51.0,
+      "min_price": 15.0,
+      "max_price": 260.0
+    },
+    "Can Peguera": {
+      "count": 1,
+      "avg_price": 19.0,
+      "median_price": 19.0,
+      "min_price": 19.0,
+      "max_price": 19.0
+    },
+    "Canyelles": {
+      "count": 5,
+      "avg_price": 39.8,
+      "median_price": 34.0,
+      "min_price": 30.0,
+      "max_price": 66.0
+    },
+    "Ciutat Meridiana": {
+      "count": 10,
+      "avg_price": 24.8,
+      "median_price": 18.0,
+      "min_price": 13.0,
+      "max_price": 60.0
+    },
+    "Diagonal Mar i el Front Marítim del Poblenou": {
+      "count": 152,
+      "avg_price": 215.86,
+      "median_price": 140.0,
+      "min_price": 20.0,
+      "max_price": 1290.0
+    },
+    "Horta": {
+      "count": 47,
+      "avg_price": 103.0,
+      "median_price": 40.0,
+      "min_price": 19.0,
+      "max_price": 2000.0
+    },
+    "Hostafrancs": {
+      "count": 236,
+      "avg_price": 84.75,
+      "median_price": 67.0,
+      "min_price": 12.0,
+      "max_price": 750.0
+    },
+    "Montbau": {
+      "count": 10,
+      "avg_price": 51.5,
+      "median_price": 40.0,
+      "min_price": 22.0,
+      "max_price": 155.0
+    },
+    "Navas": {
+      "count": 74,
+      "avg_price": 57.07,
+      "median_price": 40.0,
+      "min_price": 10.0,
+      "max_price": 250.0
+    },
+    "Pedralbes": {
+      "count": 35,
+      "avg_price": 177.91,
+      "median_price": 79.0,
+      "min_price": 25.0,
+      "max_price": 2390.0
+    },
+    "Porta": {
+      "count": 45,
+      "avg_price": 33.6,
+      "median_price": 26.0,
+      "min_price": 15.0,
+      "max_price": 120.0
+    },
+    "Provençals del Poblenou": {
+      "count": 95,
+      "avg_price": 72.21,
+      "median_price": 40.0,
+      "min_price": 15.0,
+      "max_price": 600.0
+    },
+    "Sant Andreu": {
+      "count": 78,
+      "avg_price": 62.17,
+      "median_price": 45.5,
+      "min_price": 12.0,
+      "max_price": 999.0
+    },
+    "Sant Antoni": {
+      "count": 920,
+      "avg_price": 87.06,
+      "median_price": 63.0,
+      "min_price": 15.0,
+      "max_price": 1500.0
+    },
+    "Sant Genís dels Agudells": {
+      "count": 19,
+      "avg_price": 67.26,
+      "median_price": 40.0,
+      "min_price": 22.0,
+      "max_price": 250.0
+    },
+    "Sant Gervasi - Galvany": {
+      "count": 336,
+      "avg_price": 128.78,
+      "median_price": 92.5,
+      "min_price": 10.0,
+      "max_price": 2966.0
+    },
+    "Sant Gervasi - la Bonanova": {
+      "count": 70,
+      "avg_price": 93.51,
+      "median_price": 75.0,
+      "min_price": 15.0,
+      "max_price": 269.0
+    },
+    "Sant Martí de Provençals": {
+      "count": 74,
+      "avg_price": 38.51,
+      "median_price": 31.0,
+      "min_price": 10.0,
+      "max_price": 100.0
+    },
+    "Sant Pere, Santa Caterina i la Ribera": {
+      "count": 1058,
+      "avg_price": 85.94,
+      "median_price": 65.0,
+      "min_price": 10.0,
+      "max_price": 1200.0
+    },
+    "Sants": {
+      "count": 358,
+      "avg_price": 74.87,
+      "median_price": 55.0,
+      "min_price": 10.0,
+      "max_price": 1000.0
+    },
+    "Sants - Badal": {
+      "count": 159,
+      "avg_price": 56.73,
+      "median_price": 40.0,
+      "min_price": 10.0,
+      "max_price": 500.0
+    },
+    "Sarrià": {
+      "count": 47,
+      "avg_price": 137.77,
+      "median_price": 66.0,
+      "min_price": 20.0,
+      "max_price": 2568.0
+    },
+    "Torre Baró": {
+      "count": 6,
+      "avg_price": 36.0,
+      "median_price": 40.0,
+      "min_price": 17.0,
+      "max_price": 50.0
+    },
+    "Vallbona": {
+      "count": 4,
+      "avg_price": 45.75,
+      "median_price": 26.0,
+      "min_price": 11.0,
+      "max_price": 120.0
+    },
+    "Vallcarca i els Penitents": {
+      "count": 116,
+      "avg_price": 75.89,
+      "median_price": 56.5,
+      "min_price": 15.0,
+      "max_price": 500.0
+    },
+    "Vallvidrera, el Tibidabo i les Planes": {
+      "count": 36,
+      "avg_price": 160.31,
+      "median_price": 92.0,
+      "min_price": 11.0,
+      "max_price": 1000.0
+    },
+    "Verdun": {
+      "count": 15,
+      "avg_price": 35.4,
+      "median_price": 30.0,
+      "min_price": 15.0,
+      "max_price": 90.0
+    },
+    "Vilapicina i la Torre Llobeta": {
+      "count": 49,
+      "avg_price": 48.84,
+      "median_price": 30.0,
+      "min_price": 15.0,
+      "max_price": 395.0
+    },
+    "el Baix Guinardó": {
+      "count": 129,
+      "avg_price": 61.93,
+      "median_price": 45.0,
+      "min_price": 10.0,
+      "max_price": 760.0
+    },
+    "el Barri Gòtic": {
+      "count": 1161,
+      "avg_price": 95.23,
+      "median_price": 60.0,
+      "min_price": 9.0,
+      "max_price": 2989.0
+    },
+    "el Besòs i el Maresme": {
+      "count": 144,
+      "avg_price": 65.78,
+      "median_price": 35.5,
+      "min_price": 10.0,
+      "max_price": 1350.0
+    },
+    "el Bon Pastor": {
+      "count": 11,
+      "avg_price": 40.27,
+      "median_price": 30.0,
+      "min_price": 15.0,
+      "max_price": 74.0
+    },
+    "el Camp d'en Grassot i Gràcia Nova": {
+      "count": 334,
+      "avg_price": 72.79,
+      "median_price": 59.5,
+      "min_price": 9.0,
+      "max_price": 250.0
+    },
+    "el Camp de l'Arpa del Clot": {
+      "count": 279,
+      "avg_price": 62.52,
+      "median_price": 50.0,
+      "min_price": 11.0,
+      "max_price": 450.0
+    },
+    "el Carmel": {
+      "count": 75,
+      "avg_price": 39.31,
+      "median_price": 30.0,
+      "min_price": 11.0,
+      "max_price": 115.0
+    },
+    "el Clot": {
+      "count": 158,
+      "avg_price": 58.96,
+      "median_price": 40.0,
+      "min_price": 10.0,
+      "max_price": 600.0
+    },
+    "el Coll": {
+      "count": 41,
+      "avg_price": 61.88,
+      "median_price": 48.0,
+      "min_price": 12.0,
+      "max_price": 300.0
+    },
+    "el Congrés i els Indians": {
+      "count": 49,
+      "avg_price": 86.78,
+      "median_price": 39.0,
+      "min_price": 14.0,
+      "max_price": 2000.0
+    },
+    "el Fort Pienc": {
+      "count": 528,
+      "avg_price": 84.52,
+      "median_price": 59.0,
+      "min_price": 9.0,
+      "max_price": 720.0
+    },
+    "el Guinardó": {
+      "count": 185,
+      "avg_price": 65.08,
+      "median_price": 40.0,
+      "min_price": 13.0,
+      "max_price": 700.0
+    },
+    "el Parc i la Llacuna del Poblenou": {
+      "count": 290,
+      "avg_price": 77.67,
+      "median_price": 60.0,
+      "min_price": 14.0,
+      "max_price": 600.0
+    },
+    "el Poble Sec": {
+      "count": 989,
+      "avg_price": 88.73,
+      "median_price": 60.0,
+      "min_price": 10.0,
+      "max_price": 9120.0
+    },
+    "el Poblenou": {
+      "count": 447,
+      "avg_price": 92.33,
+      "median_price": 69.0,
+      "min_price": 15.0,
+      "max_price": 1000.0
+    },
+    "el Putxet i el Farró": {
+      "count": 248,
+      "avg_price": 116.1,
+      "median_price": 68.0,
+      "min_price": 17.0,
+      "max_price": 9379.0
+    },
+    "el Raval": {
+      "count": 1407,
+      "avg_price": 75.55,
+      "median_price": 55.0,
+      "min_price": 10.0,
+      "max_price": 750.0
+    },
+    "el Turó de la Peira": {
+      "count": 21,
+      "avg_price": 51.29,
+      "median_price": 31.0,
+      "min_price": 25.0,
+      "max_price": 237.0
+    },
+    "l'Antiga Esquerra de l'Eixample": {
+      "count": 961,
+      "avg_price": 111.76,
+      "median_price": 80.0,
+      "min_price": 15.0,
+      "max_price": 2500.0
+    },
+    "la Barceloneta": {
+      "count": 284,
+      "avg_price": 79.25,
+      "median_price": 65.0,
+      "min_price": 15.0,
+      "max_price": 1000.0
+    },
+    "la Bordeta": {
+      "count": 129,
+      "avg_price": 65.14,
+      "median_price": 40.0,
+      "min_price": 12.0,
+      "max_price": 500.0
+    },
+    "la Dreta de l'Eixample": {
+      "count": 1641,
+      "avg_price": 146.43,
+      "median_price": 115.0,
+      "min_price": 13.0,
+      "max_price": 1552.0
+    },
+    "la Font d'en Fargues": {
+      "count": 26,
+      "avg_price": 111.62,
+      "median_price": 52.5,
+      "min_price": 9.0,
+      "max_price": 1110.0
+    },
+    "la Font de la Guatlla": {
+      "count": 155,
+      "avg_price": 88.34,
+      "median_price": 55.0,
+      "min_price": 15.0,
+      "max_price": 1000.0
+    },
+    "la Guineueta": {
+      "count": 7,
+      "avg_price": 30.43,
+      "median_price": 28.0,
+      "min_price": 16.0,
+      "max_price": 59.0
+    },
+    "la Marina de Port": {
+      "count": 101,
+      "avg_price": 72.38,
+      "median_price": 41.0,
+      "min_price": 15.0,
+      "max_price": 550.0
+    },
+    "la Marina del Prat Vermell": {
+      "count": 7,
+      "avg_price": 1270.71,
+      "median_price": 230.0,
+      "min_price": 25.0,
+      "max_price": 8000.0
+    },
+    "la Maternitat i Sant Ramon": {
+      "count": 133,
+      "avg_price": 52.32,
+      "median_price": 40.0,
+      "min_price": 10.0,
+      "max_price": 250.0
+    },
+    "la Nova Esquerra de l'Eixample": {
+      "count": 759,
+      "avg_price": 75.81,
+      "median_price": 50.0,
+      "min_price": 9.0,
+      "max_price": 1000.0
+    },
+    "la Prosperitat": {
+      "count": 24,
+      "avg_price": 35.62,
+      "median_price": 25.0,
+      "min_price": 10.0,
+      "max_price": 130.0
+    },
+    "la Sagrada Família": {
+      "count": 943,
+      "avg_price": 85.29,
+      "median_price": 70.0,
+      "min_price": 9.0,
+      "max_price": 1000.0
+    },
+    "la Sagrera": {
+      "count": 73,
+      "avg_price": 51.05,
+      "median_price": 35.0,
+      "min_price": 14.0,
+      "max_price": 275.0
+    },
+    "la Salut": {
+      "count": 123,
+      "avg_price": 69.34,
+      "median_price": 55.0,
+      "min_price": 15.0,
+      "max_price": 335.0
+    },
+    "la Teixonera": {
+      "count": 19,
+      "avg_price": 41.84,
+      "median_price": 35.0,
+      "min_price": 18.0,
+      "max_price": 80.0
+    },
+    "la Trinitat Nova": {
+      "count": 7,
+      "avg_price": 26.14,
+      "median_price": 28.0,
+      "min_price": 18.0,
+      "max_price": 29.0
+    },
+    "la Trinitat Vella": {
+      "count": 6,
+      "avg_price": 32.5,
+      "median_price": 29.0,
+      "min_price": 13.0,
+      "max_price": 61.0
+    },
+    "la Vall d'Hebron": {
+      "count": 11,
+      "avg_price": 41.91,
+      "median_price": 30.0,
+      "min_price": 16.0,
+      "max_price": 120.0
+    },
+    "la Verneda i la Pau": {
+      "count": 54,
+      "avg_price": 33.7,
+      "median_price": 30.0,
+      "min_price": 18.0,
+      "max_price": 75.0
+    },
+    "la Vila Olímpica del Poblenou": {
+      "count": 188,
+      "avg_price": 160.01,
+      "median_price": 107.0,
+      "min_price": 20.0,
+      "max_price": 1200.0
+    },
+    "la Vila de Gràcia": {
+      "count": 1152,
+      "avg_price": 81.29,
+      "median_price": 70.0,
+      "min_price": 12.0,
+      "max_price": 1000.0
+    },
+    "les Corts": {
+      "count": 196,
+      "avg_price": 98.63,
+      "median_price": 56.0,
+      "min_price": 14.0,
+      "max_price": 3000.0
+    },
+    "les Roquetes": {
+      "count": 15,
+      "avg_price": 32.8,
+      "median_price": 30.0,
+      "min_price": 16.0,
+      "max_price": 60.0
+    },
+    "les Tres Torres": {
+      "count": 31,
+      "avg_price": 137.71,
+      "median_price": 100.0,
+      "min_price": 30.0,
+      "max_price": 760.0
+    }
+  },
+  "room_type_stats": {
+    "Entire home/apt": {
+      "count": 8869,
+      "avg_price": 138.25,
+      "median_price": 100.0
+    },
+    "Private room": {
+      "count": 8594,
+      "avg_price": 45.48,
+      "median_price": 36.0
+    },
+    "Shared room": {
+      "count": 190,
+      "avg_price": 45.71,
+      "median_price": 29.0
+    }
+  },
+  "property_type_stats": {
+    "Apartment": {
+      "count": 15633,
+      "avg_price": 91.54
+    },
+    "Bed & Breakfast": {
+      "count": 440,
+      "avg_price": 57.33
+    },
+    "Boat": {
+      "count": 43,
+      "avg_price": 427.14
+    },
+    "Boutique hotel": {
+      "count": 6,
+      "avg_price": 105.67
+    },
+    "Bungalow": {
+      "count": 1,
+      "avg_price": 98.0
+    },
+    "Cabin": {
+      "count": 2,
+      "avg_price": 30.5
+    },
+    "Camper/RV": {
+      "count": 3,
+      "avg_price": 66.0
+    },
+    "Casa particular": {
+      "count": 4,
+      "avg_price": 33.5
+    },
+    "Cave": {
+      "count": 1,
+      "avg_price": 120.0
+    },
+    "Condominium": {
+      "count": 326,
+      "avg_price": 76.15
+    },
+    "Dorm": {
+      "count": 49,
+      "avg_price": 42.02
+    },
+    "Guest suite": {
+      "count": 4,
+      "avg_price": 37.75
+    },
+    "Guesthouse": {
+      "count": 39,
+      "avg_price": 46.79
+    },
+    "Hostel": {
+      "count": 24,
+      "avg_price": 86.58
+    },
+    "House": {
+      "count": 534,
+      "avg_price": 91.97
+    },
+    "Lighthouse": {
+      "count": 1,
+      "avg_price": 36.0
+    },
+    "Loft": {
+      "count": 361,
+      "avg_price": 108.76
+    },
+    "Nature lodge": {
+      "count": 1,
+      "avg_price": 55.0
+    },
+    "Other": {
+      "count": 156,
+      "avg_price": 75.75
+    },
+    "Serviced apartment": {
+      "count": 5,
+      "avg_price": 144.2
+    },
+    "Tent": {
+      "count": 2,
+      "avg_price": 62.0
+    },
+    "Timeshare": {
+      "count": 5,
+      "avg_price": 103.0
+    },
+    "Townhouse": {
+      "count": 4,
+      "avg_price": 146.0
+    },
+    "Train": {
+      "count": 1,
+      "avg_price": 50.0
+    },
+    "Villa": {
+      "count": 8,
+      "avg_price": 2079.5
+    }
+  },
+  "top_amenities": {},
+  "price_range": {
+    "min": 17.0,
+    "max": 350.0,
+    "median": 62.0,
+    "mean": 92.09239222794993
+  },
+  "review_stats": {
+    "review_scores_rating": {
+      "mean": 89.94,
+      "median": 92.0
+    },
+    "review_scores_accuracy": {
+      "mean": 9.26,
+      "median": 9.0
+    },
+    "review_scores_cleanliness": {
+      "mean": 9.14,
+      "median": 9.0
+    },
+    "review_scores_checkin": {
+      "mean": 9.53,
+      "median": 10.0
+    },
+    "review_scores_communication": {
+      "mean": 9.54,
+      "median": 10.0
+    },
+    "review_scores_location": {
+      "mean": 9.41,
+      "median": 10.0
+    },
+    "review_scores_value": {
+      "mean": 9.02,
+      "median": 9.0
+    }
+  },
+  "capacity_stats": {
+    "avg_accommodates": 3.4,
+    "avg_bedrooms": 1.5,
+    "avg_beds": 2.2,
+    "avg_bathrooms": 1.3
+  },
+  "superhost_stats": {
+    "count": 704,
+    "ratio": 0.04
+  },
+  "calendar_stats": {
+    "total_records": 6443345,
+    "avg_daily_price": 115.34,
+    "availability_rate": 0.524
+  },
+  "review_count_stats": {
+    "total_reviews": 411371,
+    "unique_listings": 14184,
+    "avg_reviews_per_listing": 29.0
+  },
+  "total_listings": 17653
+}

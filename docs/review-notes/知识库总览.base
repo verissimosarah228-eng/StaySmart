@@ -1,0 +1,20 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.name != "首页"'
+
+formulas:
+  module_label: 'if(file.inFolder("01-数据分析基础"), "📊 数据分析基础", if(file.inFolder("02-探索性数据分析"), "📈 探索性数据分析", if(file.inFolder("03-特征工程"), "🔧 特征工程", if(file.inFolder("04-机器学习模型"), "🤖 机器学习模型", if(file.inFolder("05-Web系统开发"), "🌐 Web系统开发", if(file.inFolder("06-安全防护"), "🔒 安全防护", if(file.inFolder("07-应用打包与部署"), "📦 打包部署", if(file.inFolder("08-测试"), "🧪 测试", if(file.inFolder("09-高频考点速记"), "📝 考点速记", "📎 附件")))))))))'
+
+properties:
+  formula.module_label:
+    displayName: "模块"
+
+views:
+  - type: table
+    name: "全部笔记"
+    order:
+      - formula.module_label
+      - file.name
+      - file.folder
+      - file.mtime

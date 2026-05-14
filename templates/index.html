@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - Airbnb 智能推荐与定价系统{% endblock %}
+
+{% block content %}
+<!-- Hero 区域 -->
+<div class="hero-section">
+    <div class="container text-center">
+        <h1><i class="bi bi-airplane-engines"></i> Airbnb 智能推荐与定价系统</h1>
+        <p class="lead mb-4">基于巴塞罗那 17,000+ 真实房源数据，提供智能推荐与精准定价服务</p>
+        <div class="row justify-content-center g-3 mt-3">
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <div class="stat-number">17,653</div>
+                    <div class="stat-label">房源数据</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">覆盖区域</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <div class="stat-number">411K</div>
+                    <div class="stat-label">用户评论</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">ML模型</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 模式选择 -->
+<div class="container">
+    <div class="row g-4 justify-content-center">
+        <!-- 游客模式卡片 -->
+        <div class="col-lg-5 col-md-6 fade-in">
+            <div class="card h-100 border-0" style="border-radius: 16px; overflow: hidden;">
+                <div class="card-body p-4 text-center">
+                    <div class="mb-3">
+                        <i class="bi bi-search-heart" style="font-size: 4rem; color: var(--primary-color);"></i>
+                    </div>
+                    <h3 class="card-title fw-bold mb-3">游客模式</h3>
+                    <p class="card-text text-muted mb-4">
+                        智能房源推荐系统，根据您的偏好为您找到最合适的房源。
+                        支持基于内容的推荐和协同过滤推荐。
+                    </p>
+                    <ul class="list-unstyled text-start mb-4">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>按区域、价格、房型筛选</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>基于余弦相似度的智能推荐</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>协同过滤发现更多好房源</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>房源详情与相似推荐</li>
+                    </ul>
+                    <a href="{{ url_for('user_mode') }}" class="btn btn-primary btn-lg w-100">
+                        <i class="bi bi-arrow-right-circle me-2"></i>进入游客模式
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 房东模式卡片 -->
+        <div class="col-lg-5 col-md-6 fade-in" style="animation-delay: 0.1s;">
+            <div class="card h-100 border-0" style="border-radius: 16px; overflow: hidden;">
+                <div class="card-body p-4 text-center">
+                    <div class="mb-3">
+                        <i class="bi bi-calculator" style="font-size: 4rem; color: var(--secondary-color);"></i>
+                    </div>
+                    <h3 class="card-title fw-bold mb-3">房东模式</h3>
+                    <p class="card-text text-muted mb-4">
+                        智能定价系统，基于机器学习模型和区域数据分析，
+                        为您的房源提供精准的定价建议。
+                    </p>
+                    <ul class="list-unstyled text-start mb-4">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>输入房源特征获取预测价格</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>同区域同类房源对比分析</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>智能定价建议与调整方案</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>基于7种ML模型的综合分析</li>
+                    </ul>
+                    <a href="{{ url_for('host_mode') }}" class="btn btn-secondary btn-lg w-100">
+                        <i class="bi bi-arrow-right-circle me-2"></i>进入房东模式
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 数据概览 -->
+    <div class="row mt-5 g-4">
+        <div class="col-12">
+            <h3 class="text-center fw-bold mb-4"><i class="bi bi-bar-chart-line me-2"></i>数据概览</h3>
+        </div>
+        <div class="col-md-4 fade-in">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-currency-dollar me-2" style="color: var(--primary-color);"></i>价格分布</h5>
+                    <p class="card-text">房源价格范围 $9 - $500/晚</p>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">平均价格</span>
+                        <strong>$84.10/晚</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">中位数</span>
+                        <strong>$60.00/晚</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">标准差</span>
+                        <strong>$71.49</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 fade-in" style="animation-delay: 0.1s;">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-building me-2" style="color: var(--primary-color);"></i>热门区域</h5>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Eixample</span>
+                        <strong>$99.27</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Sarria-Sant Gervasi</span>
+                        <strong>$97.67</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Sant Marti</span>
+                        <strong>$81.02</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Ciutat Vella</span>
+                        <strong>$80.29</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Gracia</span>
+                        <strong>$76.84</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 fade-in" style="animation-delay: 0.2s;">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-house-door me-2" style="color: var(--primary-color);"></i>房型分布</h5>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>整套房屋</span>
+                        <strong>$125.0/晚</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>独立房间</span>
+                        <strong>$43.5/晚</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>合住房间</span>
+                        <strong>$38.1/晚</strong>
+                    </div>
+                    <hr>
+                    <small class="text-muted">最佳模型: Gradient Boosting (R2=0.882)</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
